@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>HexLock - Cyberpunk Puzzle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#050510;font-family:'Courier New',monospace;color:#00ffcc;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+#loading{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#050510;z-index:100;font-size:24px;letter-spacing:4px;color:#00ffcc;text-shadow:0 0 20px #00ffcc}
+</style>
+</head>
+<body>
+<div id="loading">HEXLOCK</div>
+<canvas id="gameCanvas"></canvas>
+<script src="game.js"></script>
+<script>
+(function(){
+  const sdk=document.createElement('script');
+  sdk.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+  sdk.onload=function(){
+    if(window.CrazyGames&&window.CrazyGames.SDK){
+      window.crazySdk=window.CrazyGames.SDK;
+      console.log('CrazyGames SDK loaded');
+    }
+  };
+  sdk.onerror=function(){console.log('CrazyGames SDK not available (local dev)')};
+  document.head.appendChild(sdk);
+})();
+</script>
+</body>
+</html>
